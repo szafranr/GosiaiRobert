@@ -1,0 +1,51 @@
+name: Publikacja strony
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Przygotuj pliki i adres strony
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        shell: python
+        run: |
+          import os
+          import shutil
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          base = os.environ["SITE_URL"].rstrip("/") + "/"
+          if urlparse(base).scheme != "https" or not urlparse(base).hostname:
+              raise ValueError("Brak adresu HTTPS GitHub Pages")
+          site = Path("_site")
+          shutil.copytree("assets", site / "assets")
+          shutil.copy("index.html", site)
+          for name in ("404.html", "robots.txt", "sitemap.xml"):
+              source = Path(name).read_text(encoding="utf-8")
+              result = source.replace("https://example.invalid/", base)
+              result = result.replace('<base href="./">', f'<base href="{base}">')
+              (site / name).write_text(result, encoding="utf-8")
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

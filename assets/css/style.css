@@ -147,3 +147,5 @@ footer .sign { display: inline-block; margin-bottom: 1rem }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
 }
+main.cover { min-height: 100svh; padding-inline: 5vw }
+main.cover h1 { font-size: clamp(2.4rem, 6vw, 5rem) }
