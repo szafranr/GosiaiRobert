@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Gosia i Robert · 15 stycznia 2027 · Warszawa</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
 </head>
 <body id="gora">
+  <a class="skip" href="#tresc">Przejdź do treści</a>
   <header>
     <a class="sign" href="#gora" aria-label="Gosia i Robert, początek strony">G &amp; R</a>
-    <nav aria-label="Główne">
+    <button hidden type="button" aria-controls="menu" aria-expanded="false">
+      Menu
+      <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true">
+        <path d="M1 5h24M1 12h24M1 19h24" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <nav id="menu" aria-label="Główne">
       <a href="#informacje">Informacje</a>
       <a href="#plan">Plan dnia</a>
       <a href="#dojazd">Dojazd</a>
@@ -18,12 +26,15 @@
       <a href="#zdjecia">Zdjęcia</a>
     </nav>
   </header>
-  <main>
+  <main id="tresc">
     <section class="cover" aria-labelledby="para">
       <div>
-        <p class="intro">Bierzemy ślub</p>
-        <h1 id="para">Gosia <span>i</span> Robert</h1>
-        <div class="ornament" aria-hidden="true">◇</div>
+        <p class="intro">Bierzemy ślub!</p>
+        <h1 id="para">Gosia <i>i</i> Robert</h1>
+        <div class="ornament" aria-hidden="true"><svg width="48" height="32" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="18" cy="19" r="10"/><circle cx="30" cy="19" r="10"/>
+          <path d="m18 9-4-5 2-2h4l2 2z"/>
+        </svg></div>
         <time datetime="2027-01-15">15 stycznia 2027</time>
         <p class="city">Warszawa</p>
       </div>
@@ -33,7 +44,7 @@
     </section>
     <section id="informacje">
       <h2>Kochani!</h2>
-      <p>W piątek, 15 stycznia, powiemy sobie „tak” w warszawskim Pałacu Ślubów. Będzie nam ogromnie miło, jeśli spędzicie z nami ten dzień i zatańczycie z nami na weselu w Hotelu Lord.</p>
+      <p>W piątek 15 stycznia powiemy sobie „tak” w warszawskim Pałacu Ślubów. Będzie nam ogromnie miło, jeśli spędzicie z nami ten dzień i zatańczycie z nami na weselu w Hotelu Lord.</p>
       <p>Dajcie nam znać <strong>do 28 grudnia 2026</strong>, czy będziecie z nami. Zadzwońcie lub napiszcie do jednego z nas na numer z zaproszenia.</p>
     </section>
     <section id="plan">
@@ -47,23 +58,27 @@
     <section id="dojazd">
       <h2>Dojazd</h2>
       <div class="maps">
-        <article>
-          <h3>Pałac Ślubów</h3>
-          <p>plac Zamkowy 6, Warszawa</p>
-          <iframe loading="lazy" title="Mapa okolic Pałacu Ślubów" src="https://www.google.com/maps?q=Plac+Zamkowy+6,Warszawa&amp;z=16&amp;output=embed" allowfullscreen></iframe>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Plac+Zamkowy+6,Warszawa">Wyznacz trasę na ślub</a>
-        </article>
-        <article>
-          <h3>Hotel Lord</h3>
-          <p>al. Krakowska 218, Warszawa</p>
-          <iframe loading="lazy" title="Mapa okolic Hotelu Lord" src="https://www.google.com/maps?q=Hotel+Lord,Al.+Krakowska+218,Warszawa&amp;z=16&amp;output=embed" allowfullscreen></iframe>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Plac+Zamkowy+6,Warszawa&amp;destination=Hotel+Lord,Al.+Krakowska+218,Warszawa">Wyznacz trasę ze ślubu na wesele</a>
-        </article>
+        <figure>
+          <img src="assets/img/warszawa.svg" width="520" height="355" alt="Pałac Ślubów znajduje się na Starym Mieście, a Hotel Lord na południowy zachód od centrum Warszawy.">
+          <figcaption>Schemat położenia miejsc uroczystości</figcaption>
+        </figure>
+        <div>
+          <article>
+            <h3>Pałac Ślubów</h3>
+            <p>plac Zamkowy 6, Warszawa</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Plac+Zamkowy+6,Warszawa">Wyznacz trasę na ślub</a>
+          </article>
+          <article>
+            <h3>Hotel Lord</h3>
+            <p>al. Krakowska 218, Warszawa</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Plac+Zamkowy+6,Warszawa&amp;destination=Hotel+Lord,Al.+Krakowska+218,Warszawa">Wyznacz trasę ze ślubu na wesele</a>
+          </article>
+        </div>
       </div>
     </section>
     <section id="noclegi">
       <h2>Noclegi</h2>
-      <p>Jeśli chcecie zostać w Warszawie na noc, możecie sprawdzić dostępność pokoi w Hotelu Lord, w którym odbędzie się wesele. Wybierzcie noc z 15 na 16 stycznia 2027.</p>
+      <p>Jeśli chcecie zostać w Warszawie na noc, możecie sprawdzić dostępność pokoi w Hotelu Lord, w którym odbędzie się wesele. Wybierzcie noc z 15 na 16 stycznia 2027.</p>
       <a href="https://hotellord.pl/rezerwacja">Sprawdź pokoje w Hotelu Lord</a>
     </section>
     <section id="zdjecia">

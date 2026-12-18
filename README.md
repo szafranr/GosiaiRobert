@@ -1,26 +1,27 @@
 # Gosia i Robert
 
-Statyczna strona ślubna. Podgląd lokalny przez python -m http.server 8000 --directory docs na http://localhost:8000/.
-Na GitHub Pages wybierz Settings → Pages → Deploy from a branch → master → /docs. Zachowaj ścieżki względne.
+Podgląd w katalogu głównym przez `python -m http.server 8000` pod http://localhost:8000/. Można też otworzyć index.html bezpośrednio.
 
 ## Źródła i decyzje
 
-Dane pochodzą z sąsiedniego projektu Zaproszenia (uroczystosc.txt i adresy.txt). Korzystamy z tła i fontów z Wzór/Propozycje/Eustoma i wisteria, wariant 36. Zdobiące narożniki akwarele otaczają wyśrodkowane imiona na papierze #fff7e9. Pismo Great Vibes, tekst Cormorant Garamond #312a22, akcent #885820, ramka #d6aa62.
+Dane z sąsiedniego projektu Zaproszenia (uroczystosc.txt i adresy.txt). Akwarele i kroje z Wzór/Propozycje/Eustoma i wisteria, wariant 36. Cormorant Garamond w nagłówkach, Work Sans w tekście, Great Vibes w podpisie. Licencje OFL w assets/fonts. Papier #fffcf8, biel #ffffff, tekst #38312d, akcent #795225.
 
-    [nawigacja]
+    [monogram                nawigacja]
     [kwiaty    imiona i data    kwiaty]
-    [plan dnia → dojazd → noclegi → zdjęcia]
+    [informacje → plan → dojazd → noclegi → zdjęcia]
+
+Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i rezerwacje hotelu otwierają się dopiero po kliknięciu. Menu działa też bez skryptu jako lista odnośników.
 
 ## Przed publikacją
 
-- Podłącz zdalne repozytorium. Upewnij się, że można publicznie udostępnić grafikę i szczegóły wydarzenia.
+- Podłącz zdalne repozytorium. Sprawdź możliwość publicznego udostępnienia grafiki i danych uroczystości. Dyrektywa noindex jest prośbą do wyszukiwarek, strona pozostaje publiczna.
 - Potwierdź zasady noclegów. Nie zakładamy rezerwacji grupowej.
 - Do zbierania zdjęć wybieramy [Dropbox File Request](https://help.dropbox.com/share/create-file-request). Goście mogą wysyłać bez konta. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
 
 ## Podłączenie zdjęć
 
-W Dropbox utwórz prośbę o pliki i skopiuj jej link. W docs/index.html zastąp akapit o id album odnośnikiem z tekstem „Prześlij zdjęcia i filmy” i tym adresem. Sprawdź wysyłkę w prywatnym oknie telefonu. Każdy z linkiem może przesłać pliki, więc po zbiórce zamknij prośbę. Sprawdź wolne miejsce przed weselem. W Basic, Plus i Family limit wynosi 2 GB na plik.
+W Dropbox utwórz prośbę o pliki i skopiuj jej link. W index.html zastąp akapit o id album odnośnikiem z tekstem „Prześlij zdjęcia i filmy” i tym adresem. Sprawdź wysyłkę w prywatnym oknie telefonu. Każdy z linkiem może przesłać pliki, więc po zbiórce zamknij prośbę. Sprawdź wolne miejsce przed weselem. W Basic, Plus i Family limit wynosi 2 GB na plik.
 
 ## Kontrola zmian
 
-Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwórz obie trasy. Po wdrożeniu sprawdź osadzone mapy z domeny Pages. Dyrektywa noindex jest prośbą do wyszukiwarek, strona pozostaje publiczna.
+Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwórz obie trasy.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 355">
+  <title>Warszawa — schemat położenia Pałacu Ślubów i Hotelu Lord</title>
+  <rect width="520" height="355" fill="#faf6ee"/>
+  <path d="M473 360Q385 300 396 213T344 63L323 -10" fill="none" stroke="#c3d9db" stroke-width="26"/>
+  <g stroke="#e6dcca" stroke-width="8" fill="none">
+    <path d="M0 64L180 110 343 33M30 355L234 175 520 94M0 154L158 128 463 355M175 355L302 0"/>
+    <path d="M0 238L235 174 371 243M56 0L91 87 154 212 330 355"/>
+  </g>
+  <path d="M318 77L234 175 97 294" stroke="#84592b" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+  <g fill="#85522d" stroke="#fff" stroke-width="3">
+    <circle cx="318" cy="77" r="9"/><circle cx="97" cy="294" r="9"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="27" fill="#3b3126">
+    <text x="281" y="58" text-anchor="end">Pałac Ślubów</text>
+    <text x="124" y="305">Hotel Lord</text>
+    <text x="251" y="186" font-size="22">Centrum</text>
+    <text transform="translate(434 183) rotate(78)" font-size="23" fill="#345560" font-style="italic">Wisła</text>
+  </g>
+</svg>
