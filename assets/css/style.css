@@ -111,8 +111,8 @@ section { padding: clamp(4rem, 8vw, 7rem) 6% }
 h1, h2, h3, time { font: 400 clamp(2.8rem, 5vw, 4.4rem)/1.12 Cormorant, Georgia, serif; margin: 0 }
 h1 { font-size: min(13.6vw, 5.3rem); letter-spacing: -.045em; margin: .35em 0 }
 h1 i { color: var(--gold); font-size: .82em }
-p { max-width: 57ch; margin: 1.25rem auto 0; text-wrap: pretty }
-.intro, .city { margin: 0; letter-spacing: .16em; font-size: .94rem }
+p { max-width: 57ch; margin: 1.25rem auto 0; text-wrap: balance }
+.intro, .city { margin: 0 auto; letter-spacing: .16em; font-size: .94rem }
 .ornament { display: flex; align-items: center; color: var(--gold); justify-content: center; gap: 1rem; margin-bottom: 1.5rem }
 .ornament::before, .ornament::after { content: ""; height: 1px; width: 4rem; background: var(--line) }
 time { font-size: clamp(2rem, 3vw, 2.8rem); font-variant-numeric: lining-nums; color: var(--gold) }
@@ -124,7 +124,7 @@ ol, .maps { display: grid; gap: 3rem; max-width: 70rem; margin: auto; padding: 0
 figure { margin: 0 }
 img { display: block; width: 100%; height: auto }
 figcaption { font-size: .875rem; margin-top: .65rem }
-article p { margin: 0 0 .5rem }
+article p { margin: 0 auto .5rem }
 article + article { margin-top: 2.5rem }
 #plan, #noclegi, footer { background: var(--paper) }
 #noclegi a { display: inline-block; margin-top: 1.5rem }
@@ -132,6 +132,8 @@ footer { padding: 3rem 0 }
 footer .sign { display: inline-block; margin-bottom: 1rem }
 @media (min-width: 50rem) {
   html { --bar: 5.25rem }
+  header { display: grid; grid-template-columns: 1fr auto 1fr }
+  header .sign { justify-self: start }
   header button { display: none }
   nav { width: auto; flex-direction: row; gap: 2vw; padding: 0 }
   .cover { --size: min(60vw, 90svh, 65rem) }
@@ -142,7 +144,6 @@ footer .sign { display: inline-block; margin-bottom: 1rem }
   li { padding: 0 1rem }
   li + li { border-left: 1px solid var(--line) }
   .maps { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 6vw }
-  .maps > div { text-align: left }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }

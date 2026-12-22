@@ -6,9 +6,11 @@ Podgląd w katalogu głównym przez `python -m http.server 8000` pod http://loca
 
 Dane z sąsiedniego projektu Zaproszenia (uroczystosc.txt i adresy.txt). Akwarele i kroje z Wzór/Propozycje/Eustoma i wisteria, wariant 36. Cormorant Garamond w nagłówkach, Work Sans w tekście, Great Vibes w podpisie. Licencje OFL w assets/fonts. Papier #fffcf8, biel #ffffff, tekst #38312d, akcent #795225.
 
-    [monogram                nawigacja]
+    [monogram      nawigacja          ]
     [kwiaty    imiona i data    kwiaty]
     [informacje → plan → dojazd → noclegi → zdjęcia]
+
+Na komputerze menu jest wyśrodkowane względem okna. Tekst zaproszenia, data i miasto mają wspólną oś, a adresy są wyśrodkowane w kolumnie obok mapy.
 
 Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i rezerwacje hotelu otwierają się dopiero po kliknięciu. Menu działa też bez skryptu jako lista odnośników.
 
