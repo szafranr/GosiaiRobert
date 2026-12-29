@@ -183,10 +183,12 @@ ol.timeline li {
 }
 ol.timeline time { font-size: clamp(1.75rem, 2.5vw, 2.15rem); line-height: 1.15 }
 ol.timeline p { margin: 0; max-width: none }
+ol.timeline p + p { margin-top: .3rem }
 @media (min-width: 24rem) {
   ol.timeline { text-align: left }
   ol.timeline li { grid-template-columns: 4.75rem 1fr }
-  ol.timeline time { text-align: right }
+  ol.timeline time { grid-column: 1; text-align: right }
+  ol.timeline p { grid-column: 2; text-wrap: pretty }
 }
 .seating form, .photos form { margin: 2rem auto 0; max-width: 24rem }
 .seating input, .photos input[type="text"] {
