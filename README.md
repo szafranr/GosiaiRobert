@@ -1,6 +1,6 @@
 # Gosia i Robert
 
-Podgląd w katalogu głównym przez `python -m http.server 8000` pod http://localhost:8000/. Można też otworzyć index.html bezpośrednio.
+Podgląd w katalogu głównym przez `python -m http.server 8000 --bind 127.0.0.1` pod http://127.0.0.1:8000/. Można też otworzyć index.html bezpośrednio. Nie udostępniaj katalogu roboczego w sieci, zawiera prywatny plik assets/uklad_stolikow.json. Plik jest ignorowany przez Git i pomijany przy publikacji.
 
 ## Źródła i decyzje
 

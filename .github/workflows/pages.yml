@@ -37,7 +37,8 @@ jobs:
           if urlparse(base).scheme != "https" or not urlparse(base).hostname:
               raise ValueError("Brak adresu HTTPS GitHub Pages")
           site = Path("_site")
-          shutil.copytree("assets", site / "assets")
+          for folder in ("css", "fonts", "img", "js"):
+              shutil.copytree(Path("assets") / folder, site / "assets" / folder)
           shutil.copy("index.html", site)
           for name in ("404.html", "robots.txt", "sitemap.xml"):
               source = Path(name).read_text(encoding="utf-8")
