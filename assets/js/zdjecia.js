@@ -97,7 +97,7 @@ function updateSessionNote() {
   } else if (tableHint) {
     sessionNote.textContent = `Bez podpisu pliki zgrupują się jako: Stolik ${tableHint} · sesja ${shortId}.`;
   } else {
-    sessionNote.textContent = `Bez podpisu pliki z tego urządzenia zgrupują się jako sesja ${shortId}.`;
+    sessionNote.textContent = `Bez podpisu pliki z\u00a0tego urządzenia zgrupują się jako sesja ${shortId}.`;
   }
 }
 
@@ -281,7 +281,7 @@ async function processFiles(rawFiles) {
 
   if (!KONFIGURACJA.endpoint) {
     statusEl.classList.remove('found');
-    statusEl.textContent = 'Zbiórka zdjęć i filmów zostanie otwarta w dniu ślubu. Zachowajcie swoje kadry!';
+    statusEl.textContent = 'Zbiórka zdjęć i\u00a0filmów zostanie otwarta w\u00a0dniu ślubu. Zachowajcie swoje kadry!';
     filesInput.value = '';
     return;
   }
@@ -317,7 +317,7 @@ async function processFiles(rawFiles) {
     if (force || now - lastStatusTick > 350) {
       lastStatusTick = now;
       statusEl.textContent =
-        `Przesyłanie: ${completedCount} z ${items.length} (${percent}% · ${formatBytes(uploadedBytes)} z ${formatBytes(totalBytes)})…`;
+        `Przesyłanie: ${completedCount} z\u00a0${items.length} (${percent}% · ${formatBytes(uploadedBytes)} z\u00a0${formatBytes(totalBytes)})…`;
     }
   }
 
@@ -387,7 +387,7 @@ async function processFiles(rawFiles) {
     } else {
       progressWrap.hidden = true;
       statusEl.textContent =
-        `Przesłano ${succeeded} z ${items.length} plików. Nie udało się wysłać ${failedQueue.length} — sprawdź zasięg i spróbuj ponownie.`;
+        `Przesłano ${succeeded} z\u00a0${items.length} plików. Nie udało się wysłać ${failedQueue.length} — sprawdź zasięg i\u00a0spróbuj ponownie.`;
       retryBtn.textContent = `Ponów nieudane pliki (${failedQueue.length})`;
       retryBtn.hidden = false;
     }
@@ -396,10 +396,10 @@ async function processFiles(rawFiles) {
     if (err.code === 'AUTH') {
       keyBox.hidden = false;
       keyInput.focus();
-      statusEl.textContent = 'Wpisz kod z tabliczki na stole lub otwórz link bezpośrednio z kodu QR.';
+      statusEl.textContent = 'Wpisz kod z\u00a0tabliczki na stole lub otwórz link bezpośrednio z\u00a0kodu QR.';
     } else {
       statusEl.textContent = navigator.onLine === false
-        ? 'Brak połączenia z internetem. Sprawdź zasięg i spróbuj ponownie.'
+        ? 'Brak połączenia z\u00a0internetem. Sprawdź zasięg i\u00a0spróbuj ponownie.'
         : (err.message || 'Nie udało się rozpocząć przesyłania. Spróbuj ponownie za chwilę.');
       failedQueue = validFiles;
       retryBtn.textContent = `Spróbuj ponownie (${failedQueue.length})`;
@@ -409,7 +409,7 @@ async function processFiles(rawFiles) {
     uploading = false;
     filesInput.disabled = false;
     filesInput.value = '';
-    uploadLabel.textContent = 'Wybierz kolejne zdjęcia i filmy';
+    uploadLabel.textContent = 'Wybierz kolejne zdjęcia i\u00a0filmy';
     await releaseWakeLock();
     if (pendingRename) syncGuestNameIfNeeded();
   }
@@ -454,6 +454,6 @@ form.addEventListener('drop', event => {
 updateSessionNote();
 form.hidden = false;
 if (!KONFIGURACJA.endpoint) {
-  uploadLabel.textContent = 'Wybierz zdjęcia i filmy';
-  statusEl.textContent = 'Zbiórka zdjęć i filmów zostanie otwarta w dniu ślubu.';
+  uploadLabel.textContent = 'Wybierz zdjęcia i\u00a0filmy';
+  statusEl.textContent = 'Zbiórka zdjęć i\u00a0filmów zostanie otwarta w\u00a0dniu ślubu.';
 }

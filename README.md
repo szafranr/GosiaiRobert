@@ -42,7 +42,7 @@ Strona stoliki.html działa przez HTTPS, localhost lub lokalny plik w przegląda
 
 ## Kontrola zmian
 
-Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwórz obie trasy.
+Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwórz obie trasy. Jednoliterowe spójniki i przyimki (`a`, `i`, `o`, `u`, `w`, `z`) łącz z kolejnym wyrazem twardą spacją (`&nbsp;`), aby nie zostawały na końcu wiersza.
 
 ## GitHub Pages
 
