@@ -1,6 +1,6 @@
 const KONFIGURACJA = {
   // Po wdrożeniu tools/google-apps-script.gs wklej tutaj adres Web App (kończący się na /exec):
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbxbuidDCBeJf3MNA1uLJjJkUttQt7Z0kaa_Rz9DsOZ4iUcJcd8TBHsayeMhZvQCU1_R8Q/exec',
   // Klucz zgodny z EXPECTED_KEY w tools/google-apps-script.gs (może być też przekazany w ?k=...):
   klucz: 'gr2027-9f4k2m8x'
 };

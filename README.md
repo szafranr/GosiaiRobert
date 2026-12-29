@@ -20,7 +20,7 @@ Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i 
 
 - Podłącz zdalne repozytorium. Sprawdź możliwość publicznego udostępnienia grafiki i danych uroczystości. Dyrektywa noindex jest prośbą do wyszukiwarek, strona pozostaje publiczna.
 - Potwierdź zasady noclegów. Nie zakładamy rezerwacji grupowej.
-- Do zbierania zdjęć i filmów wykorzystujemy podstronę zdjecia.html połączoną przez Google Apps Script z prywatnym kontem Google Drive (5 TB). Przed ślubem wdróż skrypt i wklej adres Web App w assets/js/zdjecia.js. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
+- Do zbierania zdjęć i filmów wykorzystujemy podstronę zdjecia.html połączoną przez wdrożony Google Apps Script z prywatnym kontem Google Drive (5 TB). Po weselu zamknij zbiórkę w skrypcie. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
 
 ## Podłączenie zdjęć
 
