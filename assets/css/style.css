@@ -127,16 +127,14 @@ figcaption { font-size: .875rem; margin-top: .65rem }
 article p { margin: 0 auto .5rem }
 article + article { margin-top: 2.5rem }
 #plan, #noclegi, footer { background: var(--paper) }
-.end-time { white-space: nowrap }
-.end-time del { display: inline-block; position: relative; margin-right: .75rem; text-decoration: none }
-.end-time del::after {
-  content: "";
+.end-time { display: inline-flex; gap: 1.25rem }
+.old-time { position: relative }
+.old-time svg {
   position: absolute;
-  inset: 50% -6% auto;
-  height: 3px;
-  border-radius: 2px;
-  background: #c62828;
-  transform: rotate(-17deg);
+  top: 0;
+  left: -9%;
+  width: 118%;
+  height: 100%;
 }
 #noclegi a { display: inline-block; margin-top: 1.5rem }
 footer { padding: 3rem 0 }
