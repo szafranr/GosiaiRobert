@@ -31,7 +31,7 @@ Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i 
 
 Goście nie muszą mieć konta Google ani się logować. Skrypt nie przekazuje przeglądarce tokenu OAuth, lecz generuje jednorazowe adresy sesji Google Drive Resumable Upload — gość może wyłącznie wgrać plik w oryginalnej jakości (także duże wideo 4K), bez możliwości przeglądania lub usuwania zawartości Dysku. Wpisanie imienia tworzy podfolder z podpisem, a brak podpisu grupuje wrzutki z danego urządzenia w osobny podfolder sesji (późniejsze dopisanie imienia na tym samym telefonie automatycznie aktualizuje nazwę folderu sesji).
 
-Kod QR wygenerujesz lokalnie poleceniem `node tools/zdjecia-qr.mjs` (zapisuje `assets/img/qr-zdjecia.svg`; opcjonalnie `--stolik 3`, `--klucz ...`, `--wyjscie ...`). Szablon dwóch tabliczek A6 do wydruku na arkuszu A4 znajduje się w `docs/tabliczka-qr.html`.
+Kod QR wygenerujesz lokalnie poleceniem `node tools/zdjecia-qr.mjs` (zapisuje `assets/img/qr-zdjecia.svg`; opcjonalnie `--stolik 3`, `--klucz ...`, `--wyjscie ...`). Szablon dwóch tabliczek A6 do wydruku na arkuszu A4 znajduje się w `docs/tabliczka-qr.html`. Sposoby zaimportowania zebranych plików z Dysku do aplikacji Zdjęcia Google opisano w `google_sync.md`.
 
 ## Stolik gościa
 
