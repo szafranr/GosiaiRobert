@@ -20,6 +20,7 @@ Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i 
 
 - Podłącz zdalne repozytorium. Sprawdź możliwość publicznego udostępnienia grafiki i danych uroczystości. Dyrektywa noindex jest prośbą do wyszukiwarek, strona pozostaje publiczna.
 - Potwierdź zasady noclegów. Nie zakładamy rezerwacji grupowej.
+- Uzupełnij listę dań na podstronie menu.html podlinkowanej ze szczegółowego planu dnia (plan.html).
 - Do zbierania zdjęć i filmów wykorzystujemy podstronę zdjecia.html połączoną przez wdrożony Google Apps Script z prywatnym kontem Google Drive (5 TB). Po weselu zamknij zbiórkę w skrypcie. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
 
 ## Podłączenie zdjęć
@@ -47,6 +48,6 @@ Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwó
 
 Źródłem publikacji jest GitHub Actions z wymuszonym HTTPS dla gosiairobert.pl. Publikacja bezpośrednio z gałęzi omija przygotowanie plików. Jeśli Pages zwróci adres HTTP, workflow zachowuje domenę i ścieżkę, a do plików wpisuje adres HTTPS.
 
-W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi main lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje wybrane katalogi zasobów i sześć publicznych plików. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
+W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi main lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje wybrane katalogi zasobów oraz publiczne pliki strony głównej i podstron. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
 
 Zachowujemy noindex dla prywatności pary. Jeśli strona ma się pojawiać w wyszukiwarkach, usuń tę dyrektywę w index.html po uzgodnieniu z parą.

@@ -160,9 +160,34 @@ footer .sign { display: inline-block; margin-bottom: 1rem }
 main.cover { min-height: 100svh; padding-inline: 5vw }
 main.cover h1 { font-size: clamp(2.4rem, 6vw, 5rem) }
 .table-link { display: inline-block; margin-top: 2.5rem }
-#plan .table-link { font-size: clamp(1.25rem, 1.8vw, 1.5rem) }
-.seating, .photos { padding-block: 6rem; --size: min(72vw, 72svh) }
+#plan .table-link, .plan-link { font-size: clamp(1.25rem, 1.8vw, 1.5rem) }
+.plan-link { display: inline-block; margin: -.5rem 0 2.5rem }
+.seating, .photos, .schedule { padding-block: 6rem; --size: min(72vw, 72svh) }
 .seating > div, .photos > div { width: min(100%, 38rem) }
+.schedule > div { width: min(100%, 44rem) }
+.venue { font-size: clamp(1.05rem, 1.5vw, 1.2rem) }
+ol.timeline {
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-width: 38rem;
+  margin: 2.25rem auto;
+  border-top: 1px solid var(--line);
+}
+ol.timeline li {
+  display: grid;
+  gap: .2rem 1.4rem;
+  padding: 1.05rem .25rem;
+  border-left: 0;
+  border-bottom: 1px solid #eadfce;
+  align-items: baseline;
+}
+ol.timeline time { font-size: clamp(1.75rem, 2.5vw, 2.15rem); line-height: 1.15 }
+ol.timeline p { margin: 0; max-width: none }
+@media (min-width: 24rem) {
+  ol.timeline { text-align: left }
+  ol.timeline li { grid-template-columns: 4.75rem 1fr }
+  ol.timeline time { text-align: right }
+}
 .seating form, .photos form { margin: 2rem auto 0; max-width: 24rem }
 .seating input, .photos input[type="text"] {
   display: block;
