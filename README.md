@@ -36,6 +36,8 @@ Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwó
 
 ## GitHub Pages
 
+Źródłem publikacji jest GitHub Actions z wymuszonym HTTPS dla gosiairobert.pl. Publikacja bezpośrednio z gałęzi omija przygotowanie plików. Jeśli Pages zwróci adres HTTP, workflow zachowuje domenę i ścieżkę, a do plików wpisuje adres HTTPS.
+
 W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi main lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje wybrane katalogi zasobów i pięć publicznych plików. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
 
 Zachowujemy noindex dla prywatności pary. Jeśli strona ma się pojawiać w wyszukiwarkach, usuń tę dyrektywę w index.html po uzgodnieniu z parą.

@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Przygotuj pliki i adres strony
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -33,9 +33,11 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
 
-          base = os.environ["SITE_URL"].rstrip("/") + "/"
-          if urlparse(base).scheme != "https" or not urlparse(base).hostname:
-              raise ValueError("Brak adresu HTTPS GitHub Pages")
+          url = urlparse(os.environ["SITE_URL"])
+          if url.scheme not in ("http", "https") or not url.hostname:
+              raise ValueError("Nieprawidłowy adres GitHub Pages")
+          # Pages może zwrócić HTTP, zanim ustawienia HTTPS się odświeżą.
+          base = url._replace(scheme="https", path=url.path.rstrip("/") + "/").geturl()
           site = Path("_site")
           for folder in ("css", "fonts", "img", "js"):
               shutil.copytree(Path("assets") / folder, site / "assets" / folder)
