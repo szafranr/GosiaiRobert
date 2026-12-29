@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Znajdź swój stolik · Gosia i Robert</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/przydzial.js"></script>
+  <script defer src="assets/js/stoliki.js"></script>
+</head>
+<body>
+  <main class="cover seating">
+    <div>
+      <a class="sign" href="index.html" aria-label="Gosia i Robert, strona główna">G &amp; R</a>
+      <h1>Znajdź swój stolik</h1>
+      <form hidden autocomplete="off">
+        <label for="guest">Imię i nazwisko</label>
+        <input id="guest" type="text" required maxlength="120" spellcheck="false"
+               autocomplete="off" autocapitalize="words" enterkeyhint="search">
+        <button type="submit">Sprawdź stolik</button>
+      </form>
+      <noscript><p>Włącz JavaScript, aby sprawdzić swój stolik.</p></noscript>
+      <p role="status" aria-live="polite" aria-atomic="true"></p>
+      <a href="index.html#plan">Wróć do planu dnia</a>
+    </div>
+  </main>
+</body>
+</html>

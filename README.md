@@ -24,12 +24,18 @@ Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i 
 
 W Dropbox utwórz prośbę o pliki i skopiuj jej link. W index.html zastąp akapit o id album odnośnikiem z tekstem „Prześlij zdjęcia i filmy” i tym adresem. Sprawdź wysyłkę w prywatnym oknie telefonu. Każdy z linkiem może przesłać pliki, więc po zbiórce zamknij prośbę. Sprawdź wolne miejsce przed weselem. W Basic, Plus i Family limit wynosi 2 GB na plik.
 
+## Stolik gościa
+
+Po każdej zmianie prywatnego planu uruchom w katalogu projektu `node tools/stoliki.mjs` i zapisz w Git wygenerowany assets/js/przydzial.js. Generator sprawdza przypisania i odrzuca powtórzone dane, brak miejsc oraz niestandardowe nazwy stolików. Plik źródłowy zachowaj lokalnie. Kolejni współpracownicy potrzebują go tylko do aktualizacji przydziałów.
+
+Strona stoliki.html działa przez HTTPS, localhost lub lokalny plik w przeglądarce z Web Crypto. Wyszukiwanie ignoruje wielkość liter, polskie znaki i nadmiarowe odstępy. Formularz nie wysyła zapytania do serwera. Publiczny indeks zawiera skróty PBKDF2 i przypisane stoły. Można sprawdzać domysły dotyczące nazwisk, także offline. Pełne imię i nazwisko nie potwierdza tożsamości gościa.
+
 ## Kontrola zmian
 
 Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwórz obie trasy.
 
 ## GitHub Pages
 
-W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi master lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje tylko zasoby i cztery publiczne pliki. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
+W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi main lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje wybrane katalogi zasobów i pięć publicznych plików. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
 
 Zachowujemy noindex dla prywatności pary. Jeśli strona ma się pojawiać w wyszukiwarkach, usuń tę dyrektywę w index.html po uzgodnieniu z parą.
