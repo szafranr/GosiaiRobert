@@ -43,6 +43,7 @@ jobs:
               shutil.copytree(Path("assets") / folder, site / "assets" / folder)
           shutil.copy("index.html", site)
           shutil.copy("stoliki.html", site)
+          shutil.copy("zdjecia.html", site)
           for name in ("404.html", "robots.txt", "sitemap.xml"):
               source = Path(name).read_text(encoding="utf-8")
               result = source.replace("https://example.invalid/", base)

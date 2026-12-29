@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Prześlij zdjęcia i filmy · Gosia i Robert</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script defer src="assets/js/zdjecia.js"></script>
+</head>
+<body>
+  <main class="cover photos">
+    <div>
+      <a class="sign" href="index.html" aria-label="Gosia i Robert, strona główna">G &amp; R</a>
+      <h1>Zdjęcia i filmy</h1>
+      <p>Podzielcie się kadrami z naszego ślubu i wesela. Pliki trafiają w oryginalnej jakości bezpośrednio do naszego prywatnego archiwum.</p>
+      <form hidden autocomplete="off">
+        <label for="guest-name">Imię lub podpis <span class="hint">(opcjonalnie)</span></label>
+        <input id="guest-name" type="text" maxlength="80" autocomplete="name"
+               autocapitalize="words" placeholder="np. Ania i Tomek">
+        <div id="key-box" hidden>
+          <label for="access-key">Kod z tabliczki na stole</label>
+          <input id="access-key" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="picker">
+          <input id="files" class="sr-only" type="file" multiple
+                 accept="image/*,video/*,.heic,.heif,.dng,.mov,.mp4,.m4v">
+          <label class="upload-btn" for="files">Wybierz zdjęcia i filmy</label>
+        </div>
+        <p class="session-note" id="session-note">Bez podpisu zdjęcia z tego telefonu zgrupują się automatycznie jako jedna sesja.</p>
+      </form>
+      <noscript><p>Włącz JavaScript, aby przesłać zdjęcia i filmy.</p></noscript>
+      <div class="progress" id="progress" hidden aria-hidden="true">
+        <div id="progress-bar"></div>
+      </div>
+      <p role="status" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" class="retry-btn" id="retry-btn" hidden>Ponów nieudane pliki</button>
+      <details class="qr-box">
+        <summary>Pokaż kod QR dla osoby obok</summary>
+        <img src="assets/img/qr-zdjecia.svg" width="220" height="220" alt="Kod QR prowadzący do formularza przesyłania zdjęć i filmów.">
+      </details>
+      <p class="back-link"><a href="index.html#zdjecia">Wróć na stronę ślubu</a></p>
+    </div>
+  </main>
+</body>
+</html>

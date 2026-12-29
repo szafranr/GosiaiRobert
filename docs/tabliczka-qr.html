@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabliczka QR na stoły · Gosia i Robert</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { background: #eee8e0; padding: 2rem 1rem }
+    .toolbar { margin: 0 auto 2rem; max-width: 36rem; font-size: .94rem }
+    .toolbar button { padding: .6rem 1.6rem; background: var(--gold); color: white }
+    .sheet {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95mm, 105mm));
+      gap: 12mm;
+      justify-content: center;
+    }
+    .card {
+      width: 105mm;
+      height: 148mm;
+      margin: 0;
+      padding: 11mm 10mm 17mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: .55rem;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      --size: 82mm;
+    }
+    .card + .card { margin-top: 0 }
+    .card::before, .card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: calc(.54 * var(--size));
+      height: calc(.58 * var(--size));
+      background: url(../assets/img/kwiaty.png) 5% 3% / var(--size) auto no-repeat;
+      filter: brightness(1.055);
+      mix-blend-mode: multiply;
+      mask-image: linear-gradient(90deg, black 86%, transparent), linear-gradient(black 86%, transparent);
+      mask-composite: intersect;
+    }
+    .card::before { top: 0; left: 0 }
+    .card::after {
+      bottom: 0;
+      right: 0;
+      background-position: 95% 97%;
+      mask-image: linear-gradient(270deg, black 86%, transparent), linear-gradient(0deg, black 86%, transparent);
+    }
+    .card h1 { font-size: 2.15rem; margin: .15rem 0 }
+    .card p { font-size: .88rem; line-height: 1.55; margin: 0; max-width: 28ch }
+    .card img {
+      width: 46mm;
+      height: 46mm;
+      margin: .5rem 0;
+      padding: 2.5mm;
+      background: white;
+      border: 1px solid var(--line);
+    }
+    .card .url { font-size: .82rem; color: var(--gold); letter-spacing: .04em }
+    @page { size: A4 landscape; margin: 12mm }
+    @media print {
+      body { background: white; padding: 0 }
+      .toolbar { display: none }
+      .sheet { grid-template-columns: repeat(2, 105mm); gap: 14mm }
+      .card { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p>Szablon dwóch tabliczek A6 na arkuszu A4 (poziomo). W oknie drukowania włącz opcję „Grafika w tle”.</p>
+    <p><button type="button" onclick="window.print()">Drukuj / Zapisz PDF</button></p>
+  </div>
+  <div class="sheet">
+    <article class="card">
+      <span class="sign">G &amp; R</span>
+      <h1>Podzielcie się kadrami</h1>
+      <p>Zeskanujcie kod aparatem telefonu i prześlijcie nam zdjęcia oraz krótkie filmy z dzisiejszego dnia.</p>
+      <img src="../assets/img/qr-zdjecia.svg" alt="Kod QR do przesyłania zdjęć">
+      <p>Bez logowania i instalowania aplikacji.</p>
+      <p class="url">gosiairobert.pl/zdjecia.html</p>
+    </article>
+    <article class="card">
+      <span class="sign">G &amp; R</span>
+      <h1>Podzielcie się kadrami</h1>
+      <p>Zeskanujcie kod aparatem telefonu i prześlijcie nam zdjęcia oraz krótkie filmy z dzisiejszego dnia.</p>
+      <img src="../assets/img/qr-zdjecia.svg" alt="Kod QR do przesyłania zdjęć">
+      <p>Bez logowania i instalowania aplikacji.</p>
+      <p class="url">gosiairobert.pl/zdjecia.html</p>
+    </article>
+  </div>
+</body>
+</html>

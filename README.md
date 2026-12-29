@@ -20,11 +20,18 @@ Wszystkie zasoby są lokalne. Schemat Warszawy jest orientacyjny. Google Maps i 
 
 - Podłącz zdalne repozytorium. Sprawdź możliwość publicznego udostępnienia grafiki i danych uroczystości. Dyrektywa noindex jest prośbą do wyszukiwarek, strona pozostaje publiczna.
 - Potwierdź zasady noclegów. Nie zakładamy rezerwacji grupowej.
-- Do zbierania zdjęć wybieramy [Dropbox File Request](https://help.dropbox.com/share/create-file-request). Goście mogą wysyłać bez konta. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
+- Do zbierania zdjęć i filmów wykorzystujemy podstronę zdjecia.html połączoną przez Google Apps Script z prywatnym kontem Google Drive (5 TB). Przed ślubem wdróż skrypt i wklej adres Web App w assets/js/zdjecia.js. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
 
 ## Podłączenie zdjęć
 
-W Dropbox utwórz prośbę o pliki i skopiuj jej link. W index.html zastąp akapit o id album odnośnikiem z tekstem „Prześlij zdjęcia i filmy” i tym adresem. Sprawdź wysyłkę w prywatnym oknie telefonu. Każdy z linkiem może przesłać pliki, więc po zbiórce zamknij prośbę. Sprawdź wolne miejsce przed weselem. W Basic, Plus i Family limit wynosi 2 GB na plik.
+1. Zaloguj się na konto Google z Dyskiem 5 TB, otwórz https://script.google.com, utwórz nowy projekt i wklej zawartość `tools/google-apps-script.gs`.
+2. Uruchom w edytorze funkcję `przygotujFolder` i przyznaj uprawnienia — skrypt utworzy nieudostępniony nikomu folder główny `Wesele Gosi i Roberta – Zdjęcia gości` (widoczny wyłącznie dla właściciela konta).
+3. Wybierz Wdróż → Nowe wdrożenie → Aplikacja internetowa (`Wykonuj jako: Ja`, `Kto ma dostęp: Każdy`) i wklej otrzymany adres `/exec` do pola `KONFIGURACJA.endpoint` w `assets/js/zdjecia.js`.
+4. Sprawdź wysyłkę zdjęcia i filmu z telefonu w oknie prywatnym. Po zakończeniu zbiórki ustaw `COLLECTION_OPEN: false` w skrypcie lub zarchiwizuj wdrożenie w Apps Script.
+
+Goście nie muszą mieć konta Google ani się logować. Skrypt nie przekazuje przeglądarce tokenu OAuth, lecz generuje jednorazowe adresy sesji Google Drive Resumable Upload — gość może wyłącznie wgrać plik w oryginalnej jakości (także duże wideo 4K), bez możliwości przeglądania lub usuwania zawartości Dysku. Wpisanie imienia tworzy podfolder z podpisem, a brak podpisu grupuje wrzutki z danego urządzenia w osobny podfolder sesji (późniejsze dopisanie imienia na tym samym telefonie automatycznie aktualizuje nazwę folderu sesji).
+
+Kod QR wygenerujesz lokalnie poleceniem `node tools/zdjecia-qr.mjs` (zapisuje `assets/img/qr-zdjecia.svg`; opcjonalnie `--stolik 3`, `--klucz ...`, `--wyjscie ...`). Szablon dwóch tabliczek A6 do wydruku na arkuszu A4 znajduje się w `docs/tabliczka-qr.html`.
 
 ## Stolik gościa
 
@@ -40,6 +47,6 @@ Sprawdź szerokości 320, 390 i 1350 px, przejdź przez menu klawiaturą i otwó
 
 Źródłem publikacji jest GitHub Actions z wymuszonym HTTPS dla gosiairobert.pl. Publikacja bezpośrednio z gałęzi omija przygotowanie plików. Jeśli Pages zwróci adres HTTP, workflow zachowuje domenę i ścieżkę, a do plików wpisuje adres HTTPS.
 
-W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi main lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje wybrane katalogi zasobów i pięć publicznych plików. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
+W Settings → Pages wybierz GitHub Actions. Po wypchnięciu gałęzi main lub ręcznym uruchomieniu publikacji workflow .github/workflows/pages.yml kopiuje wybrane katalogi zasobów i sześć publicznych plików. W kopii podmienia https://example.invalid/ na aktualny adres Pages i ustawia bazę strony 404, również dla zagnieżdżonych adresów. Po zmianie domeny ponów publikację. Na współdzielonej domenie github.io plik robots.txt w podkatalogu nie steruje robotami dla całej domeny.
 
 Zachowujemy noindex dla prywatności pary. Jeśli strona ma się pojawiać w wyszukiwarkach, usuń tę dyrektywę w index.html po uzgodnieniu z parą.
