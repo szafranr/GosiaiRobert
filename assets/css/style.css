@@ -160,6 +160,7 @@ footer .sign { display: inline-block; margin-bottom: 1rem }
 main.cover { min-height: 100svh; padding-inline: 5vw }
 main.cover h1 { font-size: clamp(2.4rem, 6vw, 5rem) }
 .table-link { display: inline-block; margin-top: 2.5rem }
+#plan .table-link { font-size: clamp(1.25rem, 1.8vw, 1.5rem) }
 .seating, .photos { padding-block: 6rem; --size: min(72vw, 72svh) }
 .seating > div, .photos > div { width: min(100%, 38rem) }
 .seating form, .photos form { margin: 2rem auto 0; max-width: 24rem }
