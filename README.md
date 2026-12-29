@@ -4,6 +4,8 @@ Podgląd w katalogu głównym przez `python -m http.server 8000 --bind 127.0.0.1
 
 ## Źródła i decyzje
 
+Zgodnie z aktualizacją pary wesele kończy się 16 stycznia 2027 o 03:00. W planie pozostawiamy przekreśloną pierwotną godzinę 01:00 z zaproszeń.
+
 Dane z sąsiedniego projektu Zaproszenia (uroczystosc.txt i adresy.txt). Akwarele i kroje z Wzór/Propozycje/Eustoma i wisteria, wariant 36. Cormorant Garamond w nagłówkach, Work Sans w tekście, Great Vibes w podpisie. Licencje OFL w assets/fonts. Papier #fffcf8, biel #ffffff, tekst #38312d, akcent #795225.
 
     [monogram      nawigacja          ]

@@ -127,6 +127,17 @@ figcaption { font-size: .875rem; margin-top: .65rem }
 article p { margin: 0 auto .5rem }
 article + article { margin-top: 2.5rem }
 #plan, #noclegi, footer { background: var(--paper) }
+.end-time { white-space: nowrap }
+.end-time del { display: inline-block; position: relative; margin-right: .75rem; text-decoration: none }
+.end-time del::after {
+  content: "";
+  position: absolute;
+  inset: 50% -6% auto;
+  height: 3px;
+  border-radius: 2px;
+  background: #c62828;
+  transform: rotate(-17deg);
+}
 #noclegi a { display: inline-block; margin-top: 1.5rem }
 footer { padding: 3rem 0 }
 footer .sign { display: inline-block; margin-bottom: 1rem }
