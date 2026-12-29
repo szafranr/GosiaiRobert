@@ -253,3 +253,29 @@ ol.timeline p { margin: 0; max-width: none }
   border: 1px solid var(--line);
 }
 .back-link { margin-top: 1.5rem }
+.parking-block {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  border-top: 1px solid #eadfce;
+}
+.parking-info { text-align: left }
+.parking-info h3 { text-align: center }
+.parking-info p { max-width: none; margin-top: 1rem; text-wrap: pretty }
+.parking-free {
+  padding: .85rem 1.1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.parking-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: .9rem;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.parking-list li { padding: 0; border-left: 0 }
+@media (min-width: 50rem) {
+  .parking-info h3 { text-align: left }
+}
