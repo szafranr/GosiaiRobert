@@ -20,7 +20,6 @@ Wszystkie zasoby są lokalne. Schemat Warszawy oraz mapki parkingów przy Pałac
 
 - Podłącz zdalne repozytorium. Sprawdź możliwość publicznego udostępnienia grafiki i danych uroczystości. Dyrektywa noindex jest prośbą do wyszukiwarek, strona pozostaje publiczna.
 - Potwierdź zasady noclegów. Nie zakładamy rezerwacji grupowej.
-- Uzupełnij listę dań na podstronie menu.html podlinkowanej ze szczegółowego planu dnia (plan.html).
 - Do zbierania zdjęć i filmów wykorzystujemy podstronę zdjecia.html połączoną przez wdrożony Google Apps Script z prywatnym kontem Google Drive (5 TB). Po weselu zamknij zbiórkę w skrypcie. [Zdjęcia Google](https://support.google.com/photos/answer/6131416?hl=pl) można wykorzystać później do udostępnienia wybranych zdjęć.
 
 ## Podłączenie zdjęć
