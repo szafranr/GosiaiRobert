@@ -33,6 +33,12 @@ Goście nie muszą mieć konta Google ani się logować. Skrypt nie przekazuje p
 
 Kod QR wygenerujesz lokalnie poleceniem `node tools/zdjecia-qr.mjs` (zapisuje `assets/img/qr-zdjecia.svg`; opcjonalnie `--stolik 3`, `--klucz ...`, `--wyjscie ...`). Szablon dwóch tabliczek A6 do wydruku na arkuszu A4 znajduje się w `docs/tabliczka-qr.html`. Sposoby zaimportowania zebranych plików z Dysku do aplikacji Zdjęcia Google opisano w `google_sync.md`.
 
+## Prywatny licznik odwiedzin
+
+Skrypt `assets/js/licznik.js` (podpięty na `index.html`, `plan.html`, `menu.html`, `stoliki.html` i `zdjecia.html`) wysyła anonimowe zliczenie odsłony oraz flagę unikalnego urządzenia (`localStorage`) do tego samego wdrożenia `tools/google-apps-script.gs`. Lokalny podgląd na `127.0.0.1` jest automatycznie pomijany (chyba że dopiszesz `?test_licznik=1`).
+
+Aby aktywować licznik po aktualizacji `tools/google-apps-script.gs`, wklej nową wersję w Apps Script, opcjonalnie ustaw własne hasło w `STATS_KEY` i wybierz **Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja → Wdróż** (adres `/exec` pozostaje bez zmian). Statystyki sprawdzisz w edytorze Apps Script funkcją `pokazStatystyki` (a wyzerujesz przez `wyzerujStatystyki`) lub w przeglądarce pod `<adres_exec>?widok=statystyki&tajny=<STATS_KEY>`.
+
 ## Stolik gościa
 
 Po każdej zmianie prywatnego planu uruchom w katalogu projektu `node tools/stoliki.mjs` i zapisz w Git wygenerowany assets/js/przydzial.js. Generator sprawdza przypisania i odrzuca powtórzone dane, brak miejsc oraz niestandardowe nazwy stolików. Plik źródłowy zachowaj lokalnie. Kolejni współpracownicy potrzebują go tylko do aktualizacji przydziałów.

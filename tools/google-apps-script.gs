@@ -22,6 +22,11 @@ const KONFIGURACJA = {
   // Klucz zgodny z polem `klucz` w assets/js/zdjecia.js oraz parametrem ?k= w kodzie QR:
   EXPECTED_KEY: 'gr2027-9f4k2m8x',
 
+  // Twoje prywatne hasło do podglądu statystyk odwiedzin w przeglądarce:
+  // <adres_exec>?widok=statystyki&tajny=TWOJE_HASLO
+  // Wpisz własne hasło wyłącznie w edytorze Apps Script (nie commituj go do Git).
+  STATS_KEY: '',
+
   // Dozwolone źródła zapytań przeglądarkowych (CORS dla Google Drive Resumable Upload):
   ALLOWED_ORIGINS: [
     'https://gosiairobert.pl',
@@ -47,7 +52,14 @@ function przygotujFolder() {
   Logger.log('Prywatny folder zbiórki jest gotowy: ' + root.getUrl());
 }
 
-function doGet() {
+function doGet(e) {
+  const params = (e && e.parameter) ? e.parameter : {};
+  if (params.widok === 'statystyki') {
+    if (!KONFIGURACJA.STATS_KEY || params.tajny !== KONFIGURACJA.STATS_KEY) {
+      return HtmlService.createHtmlOutput('<p>Brak dostępu.</p>').setTitle('Statystyki');
+    }
+    return renderStatsHtml_();
+  }
   return jsonResponse_({
     ok: true,
     open: KONFIGURACJA.COLLECTION_OPEN
@@ -56,14 +68,6 @@ function doGet() {
 
 function doPost(e) {
   try {
-    if (!KONFIGURACJA.COLLECTION_OPEN) {
-      return jsonResponse_({
-        ok: false,
-        code: 'CLOSED',
-        message: 'Zbiórka zdjęć i filmów została już zakończona. Dziękujemy!'
-      });
-    }
-
     if (!e || !e.postData || !e.postData.contents) {
       return jsonResponse_({ ok: false, code: 'BAD_REQUEST', message: 'Brak danych zapytania.' });
     }
@@ -87,10 +91,28 @@ function doPost(e) {
       });
     }
 
+    const action = String(payload.action || 'init');
+
+    if (action === 'visit') {
+      const page = sanitizePage_(payload.page);
+      if (!page) {
+        return jsonResponse_({ ok: false, code: 'BAD_PAGE', message: 'Nieznana podstrona.' });
+      }
+      recordVisit_(page, Boolean(payload.newPageVisitor), Boolean(payload.newSiteVisitor));
+      return jsonResponse_({ ok: true });
+    }
+
+    if (!KONFIGURACJA.COLLECTION_OPEN) {
+      return jsonResponse_({
+        ok: false,
+        code: 'CLOSED',
+        message: 'Zbiórka zdjęć i filmów została już zakończona. Dziękujemy!'
+      });
+    }
+
     const sessionId = sanitizeSessionId_(payload.sessionId);
     const guestName = sanitizeText_(payload.guestName, 60);
     const tableHint = sanitizeTable_(payload.table);
-    const action = String(payload.action || 'init');
 
     if (action === 'rename') {
       const updated = getOrCreateSessionFolder_(sessionId, guestName, tableHint, false);
@@ -299,4 +321,128 @@ function jsonResponse_(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ============================================================================
+// Prywatny licznik odwiedzin strony i podstron (widoczny wyłącznie dla Ciebie)
+// ============================================================================
+
+const PAGE_LABELS_ = {
+  index: 'Strona główna (index.html)',
+  plan: 'Szczegółowy plan (plan.html)',
+  menu: 'Menu weselne (menu.html)',
+  stoliki: 'Wyszukiwarka stolików (stoliki.html)',
+  zdjecia: 'Zdjęcia i filmy (zdjecia.html)'
+};
+
+function sanitizePage_(value) {
+  const key = String(value || '').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(PAGE_LABELS_, key) ? key : '';
+}
+
+function loadStats_() {
+  const raw = PropertiesService.getScriptProperties().getProperty('LICZNIK_ODWIEDZIN');
+  const base = { total: 0, unique: 0, pages: {}, days: {} };
+  if (!raw) return base;
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      total: Number(parsed.total) || 0,
+      unique: Number(parsed.unique) || 0,
+      pages: parsed.pages && typeof parsed.pages === 'object' ? parsed.pages : {},
+      days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {}
+    };
+  } catch (e) {
+    return base;
+  }
+}
+
+function recordVisit_(page, newPageVisitor, newSiteVisitor) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const stats = loadStats_();
+    stats.total += 1;
+    if (newSiteVisitor) stats.unique += 1;
+    if (!stats.pages[page]) stats.pages[page] = { views: 0, unique: 0 };
+    stats.pages[page].views += 1;
+    if (newPageVisitor) stats.pages[page].unique += 1;
+
+    const today = Utilities.formatDate(new Date(), 'Europe/Warsaw', 'yyyy-MM-dd');
+    stats.days[today] = (stats.days[today] || 0) + 1;
+
+    const dayKeys = Object.keys(stats.days).sort();
+    while (dayKeys.length > 90) {
+      delete stats.days[dayKeys.shift()];
+    }
+
+    PropertiesService.getScriptProperties().setProperty('LICZNIK_ODWIEDZIN', JSON.stringify(stats));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Uruchom ręcznie w edytorze Apps Script, aby zobaczyć bieżące statystyki w logu.
+ */
+function pokazStatystyki() {
+  const stats = loadStats_();
+  Logger.log('Łącznie: ' + stats.total + ' odsłon (' + stats.unique + ' unikalnych urządzeń)');
+  Object.keys(PAGE_LABELS_).forEach(function(key) {
+    const p = stats.pages[key] || { views: 0, unique: 0 };
+    Logger.log(' - ' + PAGE_LABELS_[key] + ': ' + p.views + ' odsłon (' + p.unique + ' unikalnych)');
+  });
+  const days = Object.keys(stats.days).sort().reverse().slice(0, 14);
+  if (days.length) {
+    Logger.log('Ostatnie dni:');
+    days.forEach(function(d) { Logger.log('   ' + d + ': ' + stats.days[d]); });
+  }
+}
+
+/**
+ * Uruchom ręcznie w edytorze Apps Script, jeśli chcesz wyzerować licznik po testach.
+ */
+function wyzerujStatystyki() {
+  PropertiesService.getScriptProperties().deleteProperty('LICZNIK_ODWIEDZIN');
+  Logger.log('Licznik odwiedzin został wyzerowany.');
+}
+
+function renderStatsHtml_() {
+  const stats = loadStats_();
+  const pageRows = Object.keys(PAGE_LABELS_).map(function(key) {
+    const p = stats.pages[key] || { views: 0, unique: 0 };
+    return '<tr><td>' + PAGE_LABELS_[key] + '</td><td>' + p.views + '</td><td>' + p.unique + '</td></tr>';
+  }).join('');
+
+  const dayKeys = Object.keys(stats.days).sort().reverse().slice(0, 30);
+  const dayRows = dayKeys.length
+    ? dayKeys.map(function(d) { return '<tr><td>' + d + '</td><td>' + stats.days[d] + '</td></tr>'; }).join('')
+    : '<tr><td colspan="2">Brak zapisanych odwiedzin.</td></tr>';
+
+  const html = '<!doctype html><html lang="pl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Statystyki odwiedzin · Gosia i Robert</title>' +
+    '<style>' +
+    'body{margin:0;padding:2rem 1rem;background:#fffcf8;color:#38312d;font:16px/1.6 Georgia,serif}' +
+    'main{max-width:42rem;margin:auto;background:#fff;border:1px solid #e5d8c5;padding:1.75rem}' +
+    'h1{margin:0 0 .5rem;color:#795225;font-weight:400}' +
+    'h2{margin:1.75rem 0 .6rem;font-size:1.25rem;color:#795225;font-weight:400}' +
+    '.summary{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0;padding:1rem;background:#fffcf8;border:1px solid #eadfce;font-family:sans-serif}' +
+    '.summary b{display:block;font-size:1.75rem;color:#795225}' +
+    'table{width:100%;border-collapse:collapse;font-family:sans-serif;font-size:.95rem}' +
+    'th,td{padding:.55rem .5rem;border-bottom:1px solid #efe6da;text-align:left}' +
+    'th:not(:first-child),td:not(:first-child){text-align:right}' +
+    '</style></head><body><main>' +
+    '<h1>Statystyki odwiedzin</h1>' +
+    '<div class="summary">' +
+    '<div><b>' + stats.total + '</b>Łącznie odsłon</div>' +
+    '<div><b>' + stats.unique + '</b>Unikalnych urządzeń</div>' +
+    '</div>' +
+    '<h2>Podstrony</h2>' +
+    '<table><thead><tr><th>Strona</th><th>Odsłony</th><th>Unikalne</th></tr></thead><tbody>' + pageRows + '</tbody></table>' +
+    '<h2>Ostatnie 30 dni</h2>' +
+    '<table><thead><tr><th>Data</th><th>Odsłony</th></tr></thead><tbody>' + dayRows + '</tbody></table>' +
+    '</main></body></html>';
+
+  return HtmlService.createHtmlOutput(html).setTitle('Statystyki odwiedzin · Gosia i Robert');
 }
