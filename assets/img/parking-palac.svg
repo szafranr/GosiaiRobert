@@ -43,7 +43,7 @@
 
   <!-- Kolumna Zygmunta -->
   <circle cx="342.4" cy="274.9" r="3.8" fill="#795225"/>
-  <text x="348.4" y="289.9" font-family="Work,Arial,sans-serif" font-size="10" fill="#5e5248" paint-order="stroke" stroke="#faf6ee" stroke-width="3">pl. Zamkowy</text>
+  <text x="348.4" y="289.9" font-family="Work,Arial,sans-serif" font-size="10" fill="#5e5248" paint-order="stroke" stroke="#faf6ee" stroke-width="3">Plac Zamkowy</text>
 
   <!-- Znaczniki parkingów P1–P4 -->
   
@@ -77,7 +77,7 @@
     <circle r="8.5" fill="#795225" stroke="#fff" stroke-width="2.8"/>
     <rect x="13" y="-24" width="134" height="36" rx="5" fill="#fffcf8" stroke="#795225" stroke-width="1.4"/>
     <text x="80" y="-8" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#38312d">Pałac Ślubów</text>
-    <text x="80" y="6" text-anchor="middle" font-family="Work,Arial,sans-serif" font-size="10.5" fill="#795225">plac Zamkowy 6</text>
+    <text x="80" y="6" text-anchor="middle" font-family="Work,Arial,sans-serif" font-size="10.5" fill="#795225">Plac Zamkowy 6</text>
   </g>
 
   <!-- Pasek legendy na dole -->

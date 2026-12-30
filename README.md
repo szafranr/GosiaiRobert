@@ -14,7 +14,7 @@ Dane z sąsiedniego projektu Zaproszenia (uroczystosc.txt i adresy.txt). Akwarel
 
 Na komputerze menu jest wyśrodkowane względem okna. Tekst zaproszenia, data i miasto mają wspólną oś, a adresy są wyśrodkowane w kolumnie obok mapy.
 
-Wszystkie zasoby są lokalne. Schemat Warszawy oraz mapki parkingów przy Pałacu Ślubów (`assets/img/parking-palac.svg`) i wjazdu od al. Krakowskiej na bezpłatny parking za Hotelem Lord (szlaban od ul. Sabały to wyjazd i wjazd dla dużych pojazdów) (`assets/img/parking-lord.svg`) są orientacyjne i oparte na geometrii ulic OpenStreetMap. Google Maps i rezerwacje hotelu otwierają się dopiero po kliknięciu. Menu działa też bez skryptu jako lista odnośników.
+Wszystkie zasoby są lokalne. Schemat Warszawy oraz mapki parkingów przy Pałacu Ślubów (`assets/img/parking-palac.svg`) i wjazdu od Al. Krakowskiej na bezpłatny parking za Hotelem Lord (szlaban od ul. Sabały to wyjazd i wjazd dla dużych pojazdów) (`assets/img/parking-lord.svg`) są orientacyjne i oparte na geometrii ulic OpenStreetMap. Google Maps i rezerwacje hotelu otwierają się dopiero po kliknięciu. Menu działa też bez skryptu jako lista odnośników.
 
 ## Przed publikacją
 
