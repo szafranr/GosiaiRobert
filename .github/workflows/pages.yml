@@ -41,7 +41,7 @@ jobs:
           site = Path("_site")
           for folder in ("css", "fonts", "img", "js"):
               shutil.copytree(Path("assets") / folder, site / "assets" / folder)
-          for page in ("index.html", "plan.html", "menu.html", "stoliki.html", "zdjecia.html"):
+          for page in ("index.html", "plan.html", "menu.html", "stoliki.html", "zdjecia.html", "favicon.ico"):
               shutil.copy(page, site)
           for name in ("404.html", "robots.txt", "sitemap.xml"):
               source = Path(name).read_text(encoding="utf-8")
