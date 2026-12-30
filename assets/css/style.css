@@ -117,6 +117,30 @@ p { max-width: 57ch; margin: 1.25rem auto 0; text-wrap: balance }
 .ornament::before, .ornament::after { content: ""; height: 1px; width: 4rem; background: var(--line) }
 time { font-size: clamp(2rem, 3vw, 2.8rem); font-variant-numeric: lining-nums; color: var(--gold) }
 .city { margin-top: .75rem }
+.countdown { margin-top: 2rem }
+.countdown-grid {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(4.6rem, 6.5rem));
+  align-items: start;
+}
+.countdown-item { display: grid; justify-items: center; padding: 0 .5rem }
+.countdown-item + .countdown-item { border-left: 1px solid var(--line) }
+.countdown-value {
+  font: 400 clamp(1.85rem, 3vw, 2.5rem)/1.05 Cormorant, Georgia, serif;
+  font-variant-numeric: lining-nums;
+  color: var(--gold);
+}
+.countdown-label {
+  margin-top: .25rem;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  color: #5c514a;
+}
+.countdown-today {
+  margin: 0;
+  font: italic 400 clamp(1.9rem, 3.2vw, 2.5rem)/1.2 Cormorant, Georgia, serif;
+  color: var(--gold);
+}
 .down { position: absolute; bottom: 4%; left: 10%; padding: 10px; line-height: 0 }
 h2 { margin-bottom: 2rem }
 h3 { font-size: 2rem; margin: .75rem 0 }
