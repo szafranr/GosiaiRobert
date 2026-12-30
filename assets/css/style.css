@@ -211,6 +211,33 @@ ol.timeline p + p { margin-top: .35rem }
 ol.timeline li[id] { scroll-margin-top: 2rem }
 ol.timeline .course { font-weight: 600; color: var(--gold) }
 ol.timeline .wege { color: #5c514a; font-size: .95rem }
+.menu-buffets { max-width: 38rem; margin: 2.5rem auto 2rem; text-align: left }
+.buffet + .buffet { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--line) }
+.buffet h2 { font-size: clamp(1.85rem, 3.2vw, 2.35rem); margin-bottom: 1rem; text-align: center }
+.buffet h3 { font-size: 1.45rem; color: var(--gold); margin: 1.35rem 0 .6rem }
+.buffet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .45rem;
+  text-wrap: pretty;
+}
+.buffet-list li {
+  padding: 0 0 0 1.05rem;
+  border-left: 0;
+  position: relative;
+}
+.buffet-list li::before {
+  content: "·";
+  position: absolute;
+  left: .15rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+@media (min-width: 24rem) {
+  .buffet h2 { text-align: left }
+}
 @media (min-width: 24rem) {
   ol.timeline { text-align: left }
   ol.timeline li { grid-template-columns: 4.75rem 1fr }
